@@ -88,7 +88,7 @@ html, body {
 /* Buttons */
 .Linkedin,
 .Instagram,
-.Facebook{
+.Email{
   justify-content: center;
   align-items: center;
   background-color: transparent;
@@ -101,7 +101,7 @@ html, body {
 
 .Linkedin:hover,
 .Instagram:hover,
-.Facebook:hover {
+.Email:hover {
   box-shadow: 0 4px 20px rgba(180, 180, 180, 0.5);
   cursor: pointer;
   transform: scale(1.05);
