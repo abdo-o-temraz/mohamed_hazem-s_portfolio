@@ -2,8 +2,8 @@
 html, body {
   margin: 0;
   padding: 0;
-  height: 100%;
-  overflow: hidden;
+  min-height: 100%;
+  overflow-x: hidden; /* Prevents horizontal scroll while allowing vertical scroll */
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -21,6 +21,8 @@ html, body {
 .content {
   position: relative;
   min-height: 100vh;
+  padding: 40px 20px;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -28,11 +30,11 @@ html, body {
   text-align: center;
 }
 
-/* Image container */
+/* Image container - capped so it doesn't take over laptop screens */
 .parent {
-  width: 50vw;
-  height: 50vw;
-  margin: 0 auto;
+  width: clamp(160px, 35vw, 260px);
+  height: clamp(160px, 35vw, 260px);
+  margin: 0 auto 20px auto;
 }
 
 .MyImage {
@@ -45,17 +47,17 @@ html, body {
   box-shadow: 0 4px 20px rgba(180, 180, 180, 0.5);
 }
 
-/* Welcome text */
+/* Welcome text - capped font size for desktop */
 .welcome {
-  font-size:7vw;
-  width: 60vw;
+  font-size: clamp(1.5rem, 4vw, 2.8rem);
+  width: min(90vw, 700px);
   color: white;
   background-color: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-radius: 20px;
-  padding: 10px;
+  padding: 15px 20px;
   font-style: italic;
   text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
 }
@@ -64,7 +66,7 @@ html, body {
 .sub {
   font-family: "Gloria Hallelujah", cursive;
   color: white;
-  font-size: 5vw;
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
 }
 
 /* Button container */
